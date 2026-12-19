@@ -1,0 +1,12 @@
+class: DashboardSummary
+fields:
+  profile: MeldoraProfile
+  activeOrganization: Organization?
+  organizations: List<Organization>
+  myRooms: List<Room>
+  activeRooms: List<Room>
+  pendingDecisions: List<Decision>
+  myTasks: List<ActionTask>
+  recentActivities: List<RoomActivity>
+  unreadNotifications: int
+  analytics: AnalyticsSummary

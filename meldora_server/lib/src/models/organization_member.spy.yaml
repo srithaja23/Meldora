@@ -1,0 +1,18 @@
+class: OrganizationMember
+table: organization_member
+fields:
+  organizationId: int, relation(parent=organization, onDelete=Cascade)
+  departmentId: int?, relation(parent=department, onDelete=SetNull)
+  authUserId: UuidValue
+  displayName: String
+  email: String
+  designation: String, default='Member'
+  role: OrgRole, default=employee
+  isActive: bool, default=true
+  joinedAt: DateTime, default=now
+indexes:
+  org_member_unique_idx:
+    fields: organizationId, authUserId
+    unique: true
+  org_member_user_idx:
+    fields: authUserId

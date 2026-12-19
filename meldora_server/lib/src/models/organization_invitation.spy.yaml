@@ -1,0 +1,18 @@
+class: OrganizationInvitation
+table: organization_invitation
+fields:
+  organizationId: int, relation(parent=organization, onDelete=Cascade)
+  departmentId: int?, relation(parent=department, onDelete=SetNull)
+  email: String
+  role: OrgRole, default=employee
+  inviteCode: String
+  invitedByUserId: UuidValue
+  status: String, default='pending'
+  expiresAt: DateTime
+  createdAt: DateTime, default=now
+indexes:
+  org_invite_code_unique_idx:
+    fields: inviteCode
+    unique: true
+  org_invite_org_email_idx:
+    fields: organizationId, email

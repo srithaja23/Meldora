@@ -1,0 +1,66 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+analytics:
+  - getAnalyticsSummary:
+  - listNotifications:
+  - markNotificationRead:
+  - markAllNotificationsRead:
+  - listAuditLogs:
+  - summarizeRoomWithAi:
+collaboration:
+  - createChallenge:
+  - submitIdea:
+  - toggleIdeaSupport:
+  - postMessage:
+  - createVotingSession:
+  - castVote:
+  - closeVotingSession:
+  - recordDecision:
+  - getOutcomeSummary:
+  - triggerCollectiveMoment:
+  - clearCollectiveMoment:
+organization:
+  - createOrganization:
+  - listMyOrganizations:
+  - getOrganizationOverview:
+  - createDepartment:
+  - createInvitation:
+  - acceptInvitation:
+  - updateMemberRole:
+profile:
+  - getMyProfile:
+  - updateProfile:
+  - getDashboardSummary:
+room:
+  - createRoom:
+  - listRooms:
+  - joinRoom:
+  - leaveRoom:
+  - getRoomSnapshot:
+  - updateRoomStatus:
+  - updateRoomSettings:
+  - watchRoom:
+task:
+  - createTask:
+  - listMyTasks:
+  - listRoomTasks:
+  - listOrganizationTasks:
+  - updateTaskStatus:
+  - assignTask:
+  - addTaskComment:
+  - listTaskComments:
+greeting:
+  - hello:

@@ -1,0 +1,14 @@
+class: Vote
+table: vote
+fields:
+  votingSessionId: int, relation(parent=voting_session, onDelete=Cascade)
+  optionId: int, relation(parent=voting_option, onDelete=Cascade)
+  voterUserId: UuidValue
+  voterName: String?
+  createdAt: DateTime, default=now
+indexes:
+  vote_unique_choice_idx:
+    fields: votingSessionId, voterUserId, optionId
+    unique: true
+  vote_session_voter_idx:
+    fields: votingSessionId, voterUserId

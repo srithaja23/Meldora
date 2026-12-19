@@ -1,0 +1,6 @@
+enum: RoomVisibility
+values:
+  - organization
+  - department
+  - privateInvite
+  - publicLink

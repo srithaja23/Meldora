@@ -1,0 +1,17 @@
+class: MeldoraProfile
+table: meldora_profile
+fields:
+  authUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  displayName: String
+  email: String
+  avatarUrl: String?
+  activeOrganizationId: int?, relation(parent=organization, onDelete=SetNull)
+  departmentId: int?, relation(parent=department, onDelete=SetNull)
+  designation: String, default='Member'
+  defaultRole: OrgRole, default=employee
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+indexes:
+  meldora_profile_auth_user_unique_idx:
+    fields: authUserId
+    unique: true

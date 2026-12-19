@@ -1,0 +1,18 @@
+class: RoomParticipant
+table: room_participant
+fields:
+  roomId: int, relation(parent=room, onDelete=Cascade)
+  authUserId: UuidValue
+  displayName: String
+  email: String
+  role: OrgRole, default=employee
+  isHost: bool, default=false
+  isOnline: bool, default=true
+  joinedAt: DateTime, default=now
+  lastSeenAt: DateTime, default=now
+indexes:
+  room_participant_unique_idx:
+    fields: roomId, authUserId
+    unique: true
+  room_participant_user_idx:
+    fields: authUserId

@@ -1,0 +1,7 @@
+enum: OrgRole
+values:
+  - administrator
+  - manager
+  - teamLead
+  - employee
+  - guest

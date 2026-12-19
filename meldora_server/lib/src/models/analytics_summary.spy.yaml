@@ -1,0 +1,17 @@
+class: AnalyticsSummary
+fields:
+  totalRooms: int
+  activeRooms: int
+  totalParticipants: int
+  ideasSubmitted: int
+  decisionsTotal: int
+  decisionsApproved: int
+  tasksCreated: int
+  tasksCompleted: int
+  tasksPending: int
+  tasksInProgress: int
+  tasksBlocked: int
+  tasksOverdue: int
+  participationRate: double
+  completionPercentage: double
+  recentActivities: List<RoomActivity>

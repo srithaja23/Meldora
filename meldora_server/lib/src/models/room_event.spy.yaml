@@ -1,0 +1,7 @@
+class: RoomEvent
+fields:
+  roomId: int
+  eventType: String
+  payloadJson: String
+  actorName: String
+  timestamp: DateTime

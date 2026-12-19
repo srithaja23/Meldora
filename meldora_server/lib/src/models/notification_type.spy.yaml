@@ -1,0 +1,10 @@
+enum: NotificationType
+values:
+  - roomInvite
+  - taskAssigned
+  - taskReassigned
+  - votingOpened
+  - votingClosed
+  - decisionApproved
+  - deadline
+  - announcement

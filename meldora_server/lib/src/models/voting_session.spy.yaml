@@ -1,0 +1,17 @@
+class: VotingSession
+table: voting_session
+fields:
+  roomId: int, relation(parent=room, onDelete=Cascade)
+  challengeId: int?, relation(parent=challenge, onDelete=SetNull)
+  title: String
+  description: String
+  votingType: VotingType, default=singleChoice
+  isAnonymous: bool, default=false
+  status: VotingStatus, default=open
+  deadline: DateTime?
+  createdByUserId: UuidValue
+  createdAt: DateTime, default=now
+  closedAt: DateTime?
+indexes:
+  voting_session_room_idx:
+    fields: roomId, status

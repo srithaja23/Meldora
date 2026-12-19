@@ -1,0 +1,27 @@
+class: Room
+table: room
+fields:
+  organizationId: int, relation(parent=organization, onDelete=Cascade)
+  departmentId: int?, relation(parent=department, onDelete=SetNull)
+  name: String
+  description: String
+  category: RoomCategory
+  roomCode: String
+  hostUserId: UuidValue
+  hostName: String
+  capacity: int, default=50
+  visibility: RoomVisibility, default=organization
+  allowGuestJoin: bool, default=false
+  allowParticipantIdeas: bool, default=true
+  allowParticipantComments: bool, default=true
+  status: RoomStatus, default=active
+  expiresAt: DateTime?
+  activeMomentJson: String?
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+indexes:
+  room_code_unique_idx:
+    fields: roomCode
+    unique: true
+  room_org_status_idx:
+    fields: organizationId, status

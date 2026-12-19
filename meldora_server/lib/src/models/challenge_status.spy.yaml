@@ -1,0 +1,6 @@
+enum: ChallengeStatus
+values:
+  - open
+  - voting
+  - decided
+  - archived

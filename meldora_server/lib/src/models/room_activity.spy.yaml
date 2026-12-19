@@ -1,0 +1,14 @@
+class: RoomActivity
+table: room_activity
+fields:
+  roomId: int, relation(parent=room, onDelete=Cascade)
+  actorUserId: UuidValue?
+  actorName: String
+  eventType: String
+  summary: String
+  entityType: String?
+  entityId: String?
+  createdAt: DateTime, default=now
+indexes:
+  room_activity_room_idx:
+    fields: roomId, createdAt

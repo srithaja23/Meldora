@@ -1,0 +1,25 @@
+class: ActionTask
+table: action_task
+fields:
+  roomId: int, relation(parent=room, onDelete=Cascade)
+  organizationId: int, relation(parent=organization, onDelete=Cascade)
+  decisionId: int?, relation(parent=decision, onDelete=SetNull)
+  title: String
+  description: String
+  assigneeUserId: UuidValue?
+  assigneeName: String?
+  createdByUserId: UuidValue
+  priority: PriorityLevel, default=medium
+  status: TaskStatus, default=pending
+  deadline: DateTime?
+  progressPercent: int, default=0
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+  completedAt: DateTime?
+indexes:
+  action_task_room_idx:
+    fields: roomId, status
+  action_task_assignee_idx:
+    fields: assigneeUserId, status
+  action_task_org_idx:
+    fields: organizationId, status

@@ -1,0 +1,10 @@
+class: IdeaSupport
+table: idea_support
+fields:
+  ideaId: int, relation(parent=idea, onDelete=Cascade)
+  userId: UuidValue
+  createdAt: DateTime, default=now
+indexes:
+  idea_support_unique_idx:
+    fields: ideaId, userId
+    unique: true

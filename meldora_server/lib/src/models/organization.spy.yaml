@@ -1,0 +1,15 @@
+class: Organization
+table: organization
+fields:
+  name: String
+  slug: String
+  description: String?
+  industry: String?
+  logoUrl: String?
+  createdByUserId: UuidValue
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+indexes:
+  organization_slug_unique_idx:
+    fields: slug
+    unique: true

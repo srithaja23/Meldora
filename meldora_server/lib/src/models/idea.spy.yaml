@@ -1,0 +1,16 @@
+class: Idea
+table: idea
+fields:
+  roomId: int, relation(parent=room, onDelete=Cascade)
+  challengeId: int?, relation(parent=challenge, onDelete=SetNull)
+  title: String
+  description: String
+  authorUserId: UuidValue
+  authorName: String
+  supportCount: int, default=0
+  status: String, default='submitted'
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+indexes:
+  idea_room_idx:
+    fields: roomId, challengeId

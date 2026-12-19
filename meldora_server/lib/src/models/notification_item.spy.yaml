@@ -1,0 +1,14 @@
+class: NotificationItem
+table: notification_item
+fields:
+  recipientUserId: UuidValue
+  organizationId: int?, relation(parent=organization, onDelete=Cascade)
+  roomId: int?, relation(parent=room, onDelete=Cascade)
+  type: NotificationType
+  title: String
+  message: String
+  isRead: bool, default=false
+  createdAt: DateTime, default=now
+indexes:
+  notification_recipient_idx:
+    fields: recipientUserId, isRead, createdAt

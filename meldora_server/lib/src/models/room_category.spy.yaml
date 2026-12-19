@@ -1,0 +1,8 @@
+enum: RoomCategory
+values:
+  - teamCollaboration
+  - decisionRoom
+  - innovationWorkshop
+  - enterpriseMeeting
+  - campusEvent
+  - projectRoom

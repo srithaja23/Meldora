@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: meldora
+      POSTGRES_PASSWORD: "47X4GeiPNlJ1rzBKph9nzU4eOuycjtfu"
+    volumes:
+      - meldora_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "sjt-gFcLX5yXSQYbUX8exlx7IBWpcprc"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: meldora_test
+      POSTGRES_PASSWORD: "UlZgBAXTh0LdfjKbcxmLs8H9ZhRfet32"
+    volumes:
+      - meldora_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "11hq-BeYo2VCJ5PJgRJqmNuSNaQDGHuL"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  meldora_data:
+  meldora_test_data:

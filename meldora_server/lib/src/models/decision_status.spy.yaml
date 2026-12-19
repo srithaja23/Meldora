@@ -1,0 +1,6 @@
+enum: DecisionStatus
+values:
+  - pending
+  - approved
+  - rejected
+  - revisionRequested

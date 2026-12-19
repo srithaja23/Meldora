@@ -1,0 +1,9 @@
+class: OrganizationOverview
+fields:
+  organization: Organization
+  departments: List<Department>
+  members: List<OrganizationMember>
+  invitations: List<OrganizationInvitation>
+  myRole: OrgRole
+  roomCount: int
+  activeTaskCount: int

@@ -1,0 +1,11 @@
+class: CollectiveMoment
+fields:
+  roomId: int
+  type: CollectiveMomentType
+  title: String
+  message: String
+  durationSeconds: int
+  startsAt: DateTime
+  endsAt: DateTime
+  triggeredByName: String
+  isActive: bool

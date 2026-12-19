@@ -1,0 +1,15 @@
+class: RoomSnapshot
+fields:
+  room: Room
+  participants: List<RoomParticipant>
+  challenges: List<Challenge>
+  ideas: List<Idea>
+  votingSessions: List<VotingSession>
+  votingOptions: List<VotingOption>
+  decisions: List<Decision>
+  tasks: List<ActionTask>
+  messages: List<DiscussionMessage>
+  activities: List<RoomActivity>
+  mySupportedIdeaIds: List<int>
+  myVotedOptionIds: List<int>
+  activeMoment: CollectiveMoment?

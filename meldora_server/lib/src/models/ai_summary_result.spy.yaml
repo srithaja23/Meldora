@@ -1,0 +1,7 @@
+class: AiSummaryResult
+fields:
+  available: bool
+  message: String
+  summary: String?
+  extractedIdeas: List<String>
+  suggestedTasks: List<String>

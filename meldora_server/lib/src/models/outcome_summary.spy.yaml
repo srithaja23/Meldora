@@ -1,0 +1,14 @@
+class: OutcomeSummary
+fields:
+  roomId: int
+  challenge: Challenge?
+  ideasCount: int
+  totalVotes: int
+  winningLabel: String?
+  decision: Decision?
+  tasksCreated: int
+  tasksInProgress: int
+  tasksBlocked: int
+  tasksCompleted: int
+  completionPercent: double
+  remainingTasks: List<ActionTask>

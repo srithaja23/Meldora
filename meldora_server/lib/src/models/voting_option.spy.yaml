@@ -1,0 +1,12 @@
+class: VotingOption
+table: voting_option
+fields:
+  votingSessionId: int, relation(parent=voting_session, onDelete=Cascade)
+  ideaId: int?, relation(parent=idea, onDelete=SetNull)
+  label: String
+  description: String?
+  voteCount: int, default=0
+  displayOrder: int, default=0
+indexes:
+  voting_option_session_idx:
+    fields: votingSessionId

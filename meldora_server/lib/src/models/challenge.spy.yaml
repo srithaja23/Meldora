@@ -1,0 +1,16 @@
+class: Challenge
+table: challenge
+fields:
+  roomId: int, relation(parent=room, onDelete=Cascade)
+  title: String
+  description: String
+  priority: PriorityLevel, default=medium
+  deadline: DateTime?
+  createdByUserId: UuidValue
+  createdByName: String
+  status: ChallengeStatus, default=open
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+indexes:
+  challenge_room_idx:
+    fields: roomId, status

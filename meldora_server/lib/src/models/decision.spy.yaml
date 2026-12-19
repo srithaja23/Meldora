@@ -1,0 +1,19 @@
+class: Decision
+table: decision
+fields:
+  roomId: int, relation(parent=room, onDelete=Cascade)
+  challengeId: int?, relation(parent=challenge, onDelete=SetNull)
+  votingSessionId: int?, relation(parent=voting_session, onDelete=SetNull)
+  winningIdeaId: int?, relation(parent=idea, onDelete=SetNull)
+  title: String
+  summary: String
+  status: DecisionStatus, default=pending
+  decidedByUserId: UuidValue?
+  decidedByName: String?
+  rationale: String?
+  totalVotesSnapshot: int, default=0
+  createdAt: DateTime, default=now
+  decidedAt: DateTime?
+indexes:
+  decision_room_idx:
+    fields: roomId, status

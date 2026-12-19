@@ -1,0 +1,13 @@
+class: DiscussionMessage
+table: discussion_message
+fields:
+  roomId: int, relation(parent=room, onDelete=Cascade)
+  ideaId: int?, relation(parent=idea, onDelete=SetNull)
+  authorUserId: UuidValue
+  authorName: String
+  content: String
+  isAnnouncement: bool, default=false
+  createdAt: DateTime, default=now
+indexes:
+  discussion_room_idx:
+    fields: roomId, createdAt

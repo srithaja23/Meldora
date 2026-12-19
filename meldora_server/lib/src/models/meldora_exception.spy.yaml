@@ -1,0 +1,4 @@
+exception: MeldoraException
+fields:
+  code: String
+  message: String

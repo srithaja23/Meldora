@@ -1,0 +1,17 @@
+class: AuditLog
+table: audit_log
+fields:
+  organizationId: int?, relation(parent=organization, onDelete=Cascade)
+  roomId: int?, relation(parent=room, onDelete=Cascade)
+  actorUserId: UuidValue?
+  actorName: String
+  action: String
+  resourceType: String
+  resourceId: String?
+  details: String
+  createdAt: DateTime, default=now
+indexes:
+  audit_log_org_idx:
+    fields: organizationId, createdAt
+  audit_log_room_idx:
+    fields: roomId, createdAt

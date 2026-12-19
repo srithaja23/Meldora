@@ -1,0 +1,6 @@
+enum: PriorityLevel
+values:
+  - low
+  - medium
+  - high
+  - critical

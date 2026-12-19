@@ -1,0 +1,11 @@
+class: TaskComment
+table: task_comment
+fields:
+  taskId: int, relation(parent=action_task, onDelete=Cascade)
+  authorUserId: UuidValue
+  authorName: String
+  content: String
+  createdAt: DateTime, default=now
+indexes:
+  task_comment_task_idx:
+    fields: taskId, createdAt

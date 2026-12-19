@@ -1,0 +1,12 @@
+class: Department
+table: department
+fields:
+  organizationId: int, relation(parent=organization, onDelete=Cascade)
+  name: String
+  description: String?
+  headUserId: UuidValue?
+  createdAt: DateTime, default=now
+indexes:
+  department_org_name_unique_idx:
+    fields: organizationId, name
+    unique: true
