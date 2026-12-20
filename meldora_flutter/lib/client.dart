@@ -1,27 +1,59 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:meldora_client/meldora_client.dart';
 import 'package:serverpod_auth_idp_flutter/serverpod_auth_idp_flutter.dart';
 import 'package:serverpod_flutter/serverpod_flutter.dart';
 
-// When you are running the app on a physical device, you need to set the
-// server URL to the IP address of your computer. You can find the IP
-// address by running `ipconfig` on Windows or `ifconfig` on Mac/Linux.
-//
-// You can set the variable when running or building your app like this:
-// E.g. `flutter run --dart-define=SERVER_URL=https://api.example.com/`.
-//
-// Otherwise, the server URL is fetched from the assets/config.json file or
-// defaults to http://$localhost:8080/ if not found.
-final serverUrl = getServerUrl();
+/// Default Serverpod Cloud API endpoint for production builds.
+const String productionApiUrl = 'https://meldora.api.serverpod.space/';
 
-/// Sets up a global client object that can be used to talk to the server from
-/// anywhere in our app. The client is generated from your server code
-/// and is set up to connect to a Serverpod running on a local server on
-/// the default port. You will need to modify this to connect to staging or
-/// production servers.
-/// In a larger app, you may want to use the dependency injection of your choice
-/// instead of using a global client object. This is just a simple example.
+/// Resolves the Serverpod API URL cleanly per environment:
+/// 1. Explicit `--dart-define=SERVER_URL=<url>` always wins (used by App Studio,
+///    emulators e.g. `http://10.0.2.2:8085`, LAN devices, or custom hosts).
+/// 2. `--dart-define=APP_ENV=production` (or `prod`) selects [productionApiUrl].
+/// 3. `--dart-define=APP_ENV=development` (or `dev`/`local`) uses
+///    `assets/config.json` (currently `http://localhost:8085`).
+/// 4. With no `APP_ENV` override:
+///    - Web and debug/profile builds call `getServerUrl()`, which reads
+///      `assets/config.json` (served dynamically by Serverpod Cloud on web, and
+///      pointing to `http://localhost:8085` locally).
+///    - Non-web release builds default to [productionApiUrl].
+Future<String> resolveServerUrl({
+  String serverUrlOverride = const String.fromEnvironment('SERVER_URL'),
+  String appEnv = const String.fromEnvironment('APP_ENV'),
+  bool? isRelease,
+  bool? isWeb,
+  Future<String> Function() configUrlLoader = getServerUrl,
+}) async {
+  if (serverUrlOverride.isNotEmpty) {
+    return serverUrlOverride;
+  }
+
+  final env = appEnv.trim().toLowerCase();
+  if (env == 'production' || env == 'prod') {
+    return productionApiUrl;
+  }
+  if (env == 'development' || env == 'dev' || env == 'local') {
+    return configUrlLoader();
+  }
+
+  final release = isRelease ?? kReleaseMode;
+  final web = isWeb ?? kIsWeb;
+  if (release && !web) {
+    return productionApiUrl;
+  }
+
+  final url = await configUrlLoader();
+  if (release && url.contains('localhost')) {
+    return productionApiUrl;
+  }
+  return url;
+}
+
+final Future<String> serverUrl = resolveServerUrl();
+
+/// Global Serverpod client used across MELDORA.
 late final Client client;
 
 Future<void> initializeClient() async {
